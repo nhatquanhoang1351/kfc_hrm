@@ -1,66 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🍗 Website Quản Lý Nhân Sự Cửa Hàng KFC (Laravel Framework)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![Laravel Version](https://img.shields.io/badge/Laravel-v10.x-red)
+![PHP Version](https://img.shields.io/badge/PHP-v8.1+-blue)
+![Database](https://img.shields.io/badge/Database-MySQL-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## About Laravel
+Hệ thống Website Quản lý Nhân sự nội bộ dành riêng cho chi nhánh cửa hàng thức ăn nhanh KFC. Dự án được xây dựng dựa trên kiến trúc mẫu **MVC** của **Laravel Framework** và cơ sở dữ liệu quan hệ **MySQL**, giúp tối ưu hóa toàn bộ quy trình vận hành, xếp ca trực và tính toán lương thưởng tự động cho đội ngũ nhân viên Part-time và Full-time.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Tính Năng Cốt Lõi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Phân Hệ Công Khai (Guest & Candidate Site)
+* **Trang chủ thương hiệu:** Hiển thị thông tin truyền thông, banner KFC, bản đồ định vị vị trí chi nhánh và tích hợp luồng danh mục tin tức nội bộ mới nhất.
+* **Biểu mẫu ứng tuyển trực tuyến (`recruitments`):** Cho phép ứng viên vãng lai nộp hồ sơ xin việc (Họ tên, SĐT, Email, Vị trí mong muốn, cơ sở làm việc) trực tiếp lên hệ thống quản trị.
 
-## Learning Laravel
+### 2. Phân Hệ Quản Trị (Admin & Manager Dashboard)
+* **Xác thực & Phân quyền:** Quản lý tài khoản người dùng và bảo mật hệ thống chặt chẽ với 3 vai trò phân cấp rõ ràng bằng Middleware: `Admin`, `Manager`, và `Staff`.
+* **Quản lý Nhân sự (CRUD Employees):** Theo dõi hồ sơ nhân viên chi tiết (Họ tên, Email, Chức vụ, Mức lương theo giờ, Trạng thái hoạt động `Active/Inactive`).
+* **Quản lý Danh mục Chức vụ (`positions`):** Định nghĩa cấu trúc tổ chức (Quản lý, Đầu bếp, Order/Thu ngân, Phụ bàn) và áp đơn giá lương cơ bản theo giờ làm.
+* **Thiết lập Ca làm việc (`shifts`):** Định hình khung giờ chuẩn cố định cho các ca làm việc (Ca sáng, Ca chiều, Ca tối).
+* **Điều độ Lịch trực tuần (`employee_shifts`):** Phân công linh hoạt ca làm việc hàng ngày cho nhân viên, tránh trùng lặp lịch biểu.
+* **Tính toán Lương tự động (`salary`):** Tự động kết xuất bảng lương cuối tháng bằng cách tổng hợp số giờ công đã duyệt từ lịch sử chấm công nhân với đơn giá lương theo giờ của từng chức vụ.
+* **Quản lý Chi nhánh (`locations`):** Cập nhật linh hoạt mạng lưới địa chỉ cửa hàng đồng bộ với form ứng tuyển của ứng viên.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 3. Phân Hệ Nhân Viên (Staff Portal)
+* **Chấm công điện tử thời gian thực:** Nhân viên thực hiện Check-in nhận ca và Check-out giao ca trực tiếp trên hệ thống dựa theo mốc giờ chuẩn của máy chủ (Server-side time).
+* **Tra cứu cá nhân:** Nhân viên chủ động theo dõi lịch phân ca trực tuần và đối soát phiếu lương thực nhận hàng tháng minh bạch.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠️ Công Nghệ Sử Dụng
 
-## Laravel Sponsors
+* **Backend:** PHP >= 8.1, Laravel Framework v10.x
+* **Frontend:** Blade Template Engine, HTML5, CSS3, Bootstrap, JavaScript
+* **Database:** MySQL (Hỗ trợ Eloquent ORM và Database Migrations & Seeders)
+* **Thời gian hệ thống:** Thư viện Carbon PHP
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+---
 
-### Premium Partners
+Hướng Dẫn Cài Đặt và Triển Khai Cục Bộ (Localhost)
+Để chạy thử nghiệm dự án trên máy tính cá nhân, bạn hãy thực hiện lần lượt các bước sau:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+1. Tải mã nguồn về máy
+Bash
+git clone [https://github.com/hoangnhatquan/kfc-hrm-laravel.git](https://github.com/hoangnhatquan/kfc-hrm-laravel.git)
+cd kfc-hrm-laravel
+2. Cài đặt các gói thư viện phụ thuộc phụ trợ (Dependencies)
+Bash
+composer install
+npm install && npm run dev
+3. Cấu hình tệp môi trường .env
+Sao chép tệp .env.example thành .env:
 
-## Contributing
+Bash
+cp .env.example .env
+Mở tệp .env vừa tạo và chỉnh sửa các thông số kết nối cơ sở dữ liệu MySQL thực tế của bạn:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Ini, TOML
+APP_NAME=Laravel
+APP_ENV=local
+APP_KEY=base64:7pbjW5/AHTsEVf5FlTY4WxmAcJOroTbnIRzStndEuDo=
+APP_DEBUG=true
+APP_URL=http://localhost
 
-## Code of Conduct
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=cafe_hrm223
+DB_USERNAME=root
+DB_PASSWORD=
+4. Khởi tạo Khóa bảo mật ứng dụng
+Bash
+php artisan key:generate
+5. Thực thi di cư cấu trúc và Bơm dữ liệu mẫu vào CSDL
+Đảm bảo bạn đã bật XAMPP/WampServer (MySQL dịch vụ). Tiến hành tạo một database trống mang tên cafe_hrm223 trên phpMyAdmin, sau đó chạy lệnh:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Bash
+php artisan migrate --seed
+6. Khởi chạy máy chủ ảo hệ thống
+Bash
+php artisan serve
+Bây giờ, bạn có thể truy cập hệ thống trực tiếp trên trình duyệt thông qua đường dẫn: http://127.0.0.1:8000
